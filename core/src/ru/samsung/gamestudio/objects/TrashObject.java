@@ -2,15 +2,17 @@ package ru.samsung.gamestudio.objects;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.World;
-import ru.samsung.gamestudio.GameSettings;
 
 import java.util.Random;
+
+import ru.samsung.gamestudio.GameSettings;
 
 public class TrashObject extends GameObject {
 
     private static final int paddingHorizontal = 30;
 
     private int livesLeft;
+
 
     public TrashObject(int width, int height, String texturePath, World world) {
         super(

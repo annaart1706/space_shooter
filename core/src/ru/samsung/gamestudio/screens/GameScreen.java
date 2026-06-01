@@ -5,11 +5,13 @@ import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
+
 import ru.samsung.gamestudio.*;
 import ru.samsung.gamestudio.components.*;
 import ru.samsung.gamestudio.managers.ContactManager;
 import ru.samsung.gamestudio.managers.MemoryManager;
 import ru.samsung.gamestudio.objects.BulletObject;
+import ru.samsung.gamestudio.objects.ExplosionObject;
 import ru.samsung.gamestudio.objects.ShipObject;
 import ru.samsung.gamestudio.objects.TrashObject;
 
@@ -22,6 +24,7 @@ public class GameScreen extends ScreenAdapter {
     ShipObject shipObject;
 
     ArrayList<TrashObject> trashArray;
+    ExplosionObject explosion;
     ArrayList<BulletObject> bulletArray;
 
     ContactManager contactManager;
@@ -190,6 +193,9 @@ public class GameScreen extends ScreenAdapter {
         backgroundView.draw(myGdxGame.batch);
         for (TrashObject trash : trashArray) trash.draw(myGdxGame.batch);
         shipObject.draw(myGdxGame.batch);
+        if (explosion != null) {
+            explosion.draw(myGdxGame.batch);
+        }
         for (BulletObject bullet : bulletArray) bullet.draw(myGdxGame.batch);
         topBlackoutView.draw(myGdxGame.batch);
         scoreTextView.draw(myGdxGame.batch);
@@ -219,11 +225,14 @@ public class GameScreen extends ScreenAdapter {
 
             if (!trashArray.get(i).isAlive()) {
                 gameSession.destructionRegistration();
-                if (myGdxGame.audioManager.isSoundOn) myGdxGame.audioManager.explosionSound.play(0.2f);
+                if (myGdxGame.audioManager.isSoundOn)
+                    myGdxGame.audioManager.explosionSound.play(0.2f);
             }
 
             if (hasToBeDestroyed) {
-                myGdxGame.world.destroyBody(trashArray.get(i).body);
+                TrashObject trash = trashArray.get(i);
+                explosion = new ExplosionObject(trash.getX(), trash.getY(), myGdxGame.world);
+                myGdxGame.world.destroyBody(trash.body);
                 trashArray.remove(i--);
             }
         }
